@@ -7,7 +7,7 @@ import json
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT_DIR = os.path.dirname(SCRIPT_DIR)
 ASSETS_DIR = os.path.join(ROOT_DIR, "assets", "champion")
-CHAMPION_JSON_PATH = os.path.join(ROOT_DIR, "champion.json")
+CHAMPION_JSON_PATH = os.path.join(ASSETS_DIR, "champion.json")
 
 
 async def _download_champion_icon(
@@ -70,7 +70,7 @@ async def update_champions():
             with open(tmp_json_path, "wb") as f:
                 f.write(champ_data_bytes)
             os.replace(tmp_json_path, CHAMPION_JSON_PATH)
-            print("Successfully saved champion.json to root directory.")
+            print("Successfully saved champion.json.")
 
         # 3. Concurrently download missing champion icons with retries
         semaphore = asyncio.Semaphore(16)

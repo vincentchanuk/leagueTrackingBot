@@ -11,6 +11,9 @@ services:
       - no-new-privileges:true
     tmpfs:
       - /tmp:size=32m,noexec,nosuid,nodev
+    volumes:
+      # The bot downloads new champions here every day
+      - champion-data:/app/assets/champion
     env_file:
       - .env
 
@@ -19,3 +22,6 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
+
+volumes:
+  champion-data:

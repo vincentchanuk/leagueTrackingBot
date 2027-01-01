@@ -49,7 +49,7 @@ https://discord.com/oauth2/authorize?client_id=YOUR_APPLICATION_ID&scope=bot+app
 ### 2. Add your keys
 
 ```bash
-git clone https://github.com/wyOmar/leagueTrackingBot.git
+git clone https://github.com/vincentchanuk/leagueTrackingBot.git
 cd leagueTrackingBot
 cp .env.example .env
 ```
