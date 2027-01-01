@@ -4,7 +4,6 @@ import asyncio
 import logging
 from datetime import datetime, timezone
 import json
-from pathlib import Path
 import urllib.parse
 
 from db.guilds import update_config, get_announced_queue_union
@@ -14,12 +13,11 @@ from db.mongo import users_collection, guilds_collection
 from config import QUEUE_ID_MAP, PLATFORM_MAP
 from utils.helpers import get_rank_value, format_rank_string
 from utils.image_generator import reload_champion_index
-from scripts.update_assets import update_champions
+from scripts.update_assets import CHAMPION_JSON_PATH, update_champions
 
 logger = logging.getLogger("DashboardCog")
 
 REVERSE_PLATFORM_MAP = {v: k for k, v in PLATFORM_MAP.items()}
-CHAMPION_JSON_PATH = Path(__file__).resolve().parent.parent / "champion.json"
 
 
 class Dashboard(commands.Cog):
